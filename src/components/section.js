@@ -6,7 +6,7 @@
  */
 export function Section(title, description) {
   const section = document.createElement("section");
-  const heading = document.createElement("h3");
+  const heading = document.createElement("h2");
   heading.textContent = title;
   section.appendChild(heading);
 
