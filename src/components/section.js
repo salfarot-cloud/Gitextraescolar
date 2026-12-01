@@ -5,9 +5,9 @@
  * @returns {HTMLElement} El elemento <section> construido.
  */
 export function Section(title, description) {
-  const section = document.createElement("section");
-  const heading = document.createElement("h2");
-  heading.textContent = title;
+        const section = document.createElement("section");
+const heading = document.createElement("h2");
+      heading.textContent = title;
   section.appendChild(heading);
 
   if (description) {
