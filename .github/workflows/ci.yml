@@ -24,6 +24,9 @@ jobs:
       - name: Instalar las dependencias
         run: npm install
 
+      - name: Ejecutar el linter (ESLint)
+        run: npm run lint
+
       - name: Ejecutar el script de empaquetado y comprobación
         run: npm run build
 
