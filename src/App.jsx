@@ -1,14 +1,34 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
+import heroImg from "./assets/hero.png";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import { applyTheme, getInitialTheme, toggleTheme } from "./utils/theme.js";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
+  const [theme, setTheme] = useState(() => getInitialTheme());
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const isDark = theme === "dark";
 
   return (
     <>
+      <div className="theme-toolbar">
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-pressed={isDark}
+          aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+          onClick={() => setTheme((currentTheme) => toggleTheme(currentTheme))}
+        >
+          {isDark ? "Modo claro" : "Modo oscuro"}
+        </button>
+      </div>
+
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
@@ -117,7 +137,7 @@ function App() {
       <div className="ticks"></div>
       <section id="spacer"></section>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
